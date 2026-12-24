@@ -17,7 +17,9 @@
       <nav class="site-nav" id="site-nav" aria-label="Asosiy menyu">
         <ul class="nav-list">
           <li><a href="#about">Men haqimda</a></li>
-          <li><a href="#projects">Loyihalar</a></li>
+          <li><a href="#projects">Loyihalarim</a></li>
+          <li><a href="#achievements">Yutuqlarim</a></li>
+          <li><a href="#faq">Savol-javob</a></li>
           <li><a href="#contact">Aloqa</a></li>
         </ul>
       </nav>
@@ -35,8 +37,13 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <h2 class="section-title" id="about-title">Men haqimda</h2>
       <div class="section-content">
-        <p>Toshkent axborot texnologiyalari universitetining (TATU) Software Engineering yo'nalishini tamomlaganman. Dasturlash, muammolarni tahlil qilish va ularning samarali yechimlarini topishga qiziqaman.</p>
-        <p>C++ tilida algoritmlar bilan ishlash bo'yicha bilimlarga egaman. Python va Django texnologiyalarini o'rganib, amaliy loyihalar ustida ishlayapman. Jamoada ishlash, muloqot qilish va yangi bilimlarni tez o'zlashtirish mening kuchli tomonlarimdan hisoblanadi.</p>
+        <div class="about-intro">
+          <div class="about-text">
+            <p>Toshkent axborot texnologiyalari universitetining (TATU) Software Engineering yo'nalishini tamomlaganman. Dasturlash, muammolarni tahlil qilish va ularning samarali yechimlarini topishga qiziqaman.</p>
+            <p>C++ tilida algoritmlar bilan ishlash bo'yicha bilimlarga egaman. Python va Django texnologiyalarini o'rganib, amaliy loyihalar ustida ishlayapman. Jamoada ishlash, muloqot qilish va yangi bilimlarni tez o'zlashtirish mening kuchli tomonlarimdan hisoblanadi.</p>
+          </div>
+          <img class="about-photo" src="images/portrait-casual.webp" width="640" height="640" alt="Fayzullayev Abdulbosit portreti">
+        </div>
 
         <h3 class="skills-title">Ko'nikmalar</h3>
         <ul class="skills-list">
@@ -52,18 +59,65 @@
       </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <h2 class="section-title" id="projects-title">Loyihalar</h2>
+    <section class="section section-stacked" id="projects" aria-labelledby="projects-title">
+      <h2 class="section-title" id="projects-title">Loyihalarim</h2>
       <div class="section-content project-grid">
         <article class="project-card">
+          <div class="project-image">[Ish Bor rasmi]</div>
           <h3 class="project-name">Ish Bor</h3>
           <p>O'zbekiston hududida ish beruvchilar va ish izlovchilarni bog'lovchi veb-platforma. Unda ish e'lonlarini joylashtirish, qidirish, filtrlash va ish o'rinlariga ariza yuborish imkoniyatlari mavjud.</p>
         </article>
         <article class="project-card">
+          <div class="project-image">[Ombor Pro rasmi]</div>
           <h3 class="project-name">Ombor Pro</h3>
           <p>Ombor faoliyatini boshqarish uchun mo'ljallangan dasturiy loyiha. Mahsulotlar hisobini yuritish, kirim-chiqim jarayonlarini boshqarish va Excel orqali ma'lumotlarni zaxiralash imkoniyatlarini nazarda tutadi.</p>
         </article>
+        <article class="project-card">
+          <div class="project-image">[3-loyiha rasmi]</div>
+          <h3 class="project-name">[3-loyiha nomi]</h3>
+          <p>[3-loyiha izohi]</p>
+        </article>
       </div>
+    </section>
+
+    <section class="section section-stacked" id="achievements" aria-labelledby="achievements-title">
+      <h2 class="section-title" id="achievements-title">Yutuqlarim</h2>
+      <div class="section-content achievement-grid">
+        <article class="achievement">
+          <h3 class="achievement-name">[1-yutuq nomi]</h3>
+          <p>[1-yutuq izohi]</p>
+        </article>
+        <article class="achievement">
+          <h3 class="achievement-name">[2-yutuq nomi]</h3>
+          <p>[2-yutuq izohi]</p>
+        </article>
+        <article class="achievement">
+          <h3 class="achievement-name">[3-yutuq nomi]</h3>
+          <p>[3-yutuq izohi]</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">Savol-javob</h2>
+      <dl class="section-content faq-list">
+        <div class="faq-item">
+          <dt><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-answer-1">Qanday loyihalar ustida ishlaysiz?</button></dt>
+          <dd class="faq-answer" id="faq-answer-1"><div class="faq-answer-inner">Asosiy yo'nalishim Python Backend Development. Python va Django texnologiyalarini o'rganib, amaliy loyihalar ustida ishlayapman. Masalan: Ish Bor va Ombor Pro.</div></dd>
+        </div>
+        <div class="faq-item">
+          <dt><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-answer-2">Ish qanday tartibda boradi?</button></dt>
+          <dd class="faq-answer" id="faq-answer-2"><div class="faq-answer-inner">[ish tartibi]</div></dd>
+        </div>
+        <div class="faq-item">
+          <dt><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-answer-3">Loyiha qancha vaqt oladi?</button></dt>
+          <dd class="faq-answer" id="faq-answer-3"><div class="faq-answer-inner">[loyiha muddati]</div></dd>
+        </div>
+        <div class="faq-item">
+          <dt><button class="faq-question" type="button" aria-expanded="true" aria-controls="faq-answer-4">Siz bilan qanday bog'lansa bo'ladi?</button></dt>
+          <dd class="faq-answer" id="faq-answer-4"><div class="faq-answer-inner"><a href="mailto:fayzullayevabdulbosit004@gmail.com">Email</a> yoki <a href="https://t.me/shaxobiddinovich_04">Telegram</a> orqali.</div></dd>
+        </div>
+      </dl>
     </section>
 
     <section class="section" id="contact" aria-labelledby="contact-title">

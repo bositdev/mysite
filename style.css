@@ -9,6 +9,7 @@
 
   --radius: 10px;
   --section-gap: 56px;
+  --header-height: 69px;
 }
 
 *,
@@ -20,6 +21,13 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: var(--header-height); /* yopishqoq menyu sarlavhani to'smasin */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -72,6 +80,10 @@ a:hover {
 /* Header va menyu */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -191,8 +203,23 @@ a:hover {
   letter-spacing: -0.01em;
 }
 
-.section-content > p + p {
+/* Men haqimda */
+
+.about-intro {
+  display: grid;
+  gap: 24px;
+}
+
+.about-text p + p {
   margin-top: 16px;
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: var(--radius);
 }
 
 /* Ko'nikmalar */
@@ -226,6 +253,16 @@ a:hover {
   background: var(--color-card);
 }
 
+.project-image {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 20px;
+  border-radius: var(--radius);
+  background: var(--color-border);
+  color: var(--color-muted);
+}
+
 .project-name {
   margin-bottom: 8px;
   font-size: 20px;
@@ -234,6 +271,110 @@ a:hover {
 
 .project-card p {
   color: var(--color-muted);
+}
+
+/* Yutuqlar */
+
+.achievement-grid {
+  display: grid;
+  gap: 32px;
+}
+
+.achievement-name {
+  margin-bottom: 8px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.achievement p {
+  color: var(--color-muted);
+}
+
+/* Savol-javob */
+
+.faq-list {
+  display: grid;
+  gap: 28px;
+}
+
+.faq-item dt {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.faq-item dd {
+  color: var(--color-muted);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+/* is-accordion classini main.js qo'shadi: skriptsiz javoblar ochiq turadi */
+
+.is-accordion {
+  gap: 0;
+}
+
+.is-accordion .faq-item {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.is-accordion .faq-item dt {
+  margin-bottom: 0;
+}
+
+.is-accordion .faq-question {
+  padding: 12px 0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.is-accordion .faq-question:hover {
+  color: var(--color-accent);
+}
+
+.is-accordion .faq-question::after {
+  content: "+";
+  content: "+" / "";
+  color: var(--color-accent);
+}
+
+.is-accordion .is-open .faq-question::after {
+  content: "\2212";
+  content: "\2212" / "";
+}
+
+.is-accordion .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin: 0 -4px;
+  visibility: hidden;
+}
+
+.is-accordion .is-open .faq-answer {
+  grid-template-rows: 1fr;
+  padding-bottom: 16px;
+  visibility: visible;
+}
+
+.is-accordion .faq-answer-inner {
+  min-height: 0;
+  padding: 0 4px; /* havola fokus chizig'i kesilib qolmasin */
+  overflow: hidden;
+}
+
+.is-accordion .faq-answer a:focus-visible {
+  outline-offset: 0;
 }
 
 /* Aloqa */
@@ -262,6 +403,43 @@ a:hover {
 /* Planshet */
 
 @media (min-width: 700px) {
+  .hero-title {
+    font-size: 48px;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr 240px;
+    column-gap: 40px;
+    align-items: start;
+  }
+
+  .skills-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .achievement-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+  }
+}
+
+/* Menyu bir qatorga sig'adigan kenglik */
+
+@media (min-width: 860px) {
+  :root {
+    --header-height: 72px;
+  }
+
   .menu-toggle {
     display: none;
   }
@@ -276,25 +454,6 @@ a:hover {
   .nav-list {
     display: flex;
     gap: 28px;
-  }
-
-  .hero-title {
-    font-size: 48px;
-  }
-
-  .skills-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 32px;
-  }
-
-  .project-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .contact-item {
-    display: grid;
-    grid-template-columns: 120px 1fr;
   }
 }
 
@@ -317,5 +476,72 @@ a:hover {
 
   .section-title {
     margin-bottom: 0;
+  }
+
+  .is-accordion {
+    margin-top: -12px; /* birinchi savol bo'lim sarlavhasi bilan bir qatorda */
+  }
+
+  .section-stacked {
+    display: block;
+  }
+
+  .section-stacked .section-title {
+    margin-bottom: 32px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Jonlanishlar: "harakatni kamaytirish" yoqilgan qurilmada ishlamaydi */
+
+@keyframes hero-title-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title {
+    animation: hero-title-appear 0.5s ease-out;
+  }
+
+  /* reveal va is-visible classlarini main.js qo'shadi */
+  .reveal > * {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .reveal.is-visible > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  }
+
+  .is-accordion .faq-answer {
+    transition: grid-template-rows 0.25s, padding-bottom 0.25s, visibility 0.25s;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .project-card {
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* karta ko'tarilganda pastki chetidagi sichqoncha undan chiqib ketmasin */
+  .project-card:hover::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 5px;
   }
 }

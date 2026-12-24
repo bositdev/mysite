@@ -24,16 +24,19 @@ Saytni boshlashdan oldin shu joylar to'ldiriladi. Bo'sh qolgani bo'lsa, o'ylab t
 index.html
 style.css
 main.js
+images/
 ```
 
 ## Sahifa bo'limlari
 
-1. **Header**: ism va menyu (Men haqimda, Loyihalar, Aloqa)
+1. **Header**: ism va yuqorida yopishib turadigan menyu (Men haqimda, Loyihalarim, Yutuqlarim, Savol-javob, Aloqa)
 2. **Bosh qism**: ism, kasb, qisqa tanishtiruv, "Loyihalarni ko'rish" tugmasi
-3. **Men haqimda**: qisqa matn va ko'nikmalar ro'yxati
-4. **Loyihalar**: kartochkalar (nom, tavsif, havolasi bo'lsa havola), rasmsiz
-5. **Aloqa**: email va ijtimoiy tarmoq havolalari, forma yo'q
-6. **Footer**: ism va yil
+3. **Men haqimda**: qisqa matn, o'ng tomonida rasm, ostida ko'nikmalar ro'yxati
+4. **Loyihalarim**: 3 ta kartochka (rasm o'rni, nom, qisqa izoh, havolasi bo'lsa havola)
+5. **Yutuqlarim**: 3 ta qisqa blok (sarlavha va 1 gap izoh)
+6. **Savol-javob**: 4 ta savol va javob, akkordeon, boshida yopiq
+7. **Aloqa**: email va ijtimoiy tarmoq havolalari, forma yo'q
+8. **Footer**: ism va yil
 
 ## Dizayn
 
@@ -54,7 +57,12 @@ Uslub: yorug', sokin, bo'sh joyi ko'p. Bitta urg'u rangi yetarli.
 - Kontent kengligi ko'pi bilan 960px
 - Bo'limlar orasi: kompyuterda 96px, telefonda 56px
 - Burchak radiusi 10px
-- Animatsiya: faqat hover paytida rangning yengil o'zgarishi (0.2s)
+- Animatsiya: hover paytida rangning yengil o'zgarishi (0.2s), menyudan bo'limga silliq o'tish va faqat shu 4 ta jonlanish:
+  - bo'limlar scroll paytida 16px pastdan ko'tarilib chiqadi (0.4s, bir marta)
+  - "Loyihalarim" kartalari hover paytida 4px ko'tariladi (0.2s)
+  - "Savol-javob" akkordeoni ochilib-yopiladi (0.25s)
+  - bosh qism sarlavhasi sahifa ochilganda yumshoq chiqadi (0.5s, bir marta)
+- `prefers-reduced-motion` yoqilgan bo'lsa, animatsiyalar o'chadi
 
 Ishlatilmaydi: gradient, og'ir soya, parallaks, slayder, pop-up, avtomatik ijro etiladigan video.
 
@@ -87,4 +95,4 @@ Bosqichlar tartib bilan bajariladi. Oraliq tasdiq kutilmaydi, sayt to'liq tekshi
 - [x] Menyu va havolalardan klaviatura bilan foydalanish mumkin
 - [x] `title` va `meta description` yozilgan
 - [x] Brauzer konsolida xato yo'q
-- [x] `[...]` ko'rinishidagi to'ldirilmagan joy qolmagan
+- [ ] `[...]` ko'rinishidagi to'ldirilmagan joy qolmagan
