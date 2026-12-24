@@ -69,7 +69,7 @@ Bosqichlar tartib bilan bajariladi. Oraliq tasdiq kutilmaydi, sayt to'liq tekshi
 - [x] **5. Moslashuvchanlik**: 360px, 768px va 1280px kengliklarda tekshirish
 - [x] **6. JavaScript**: telefonda menyuni ochish va yopish
 - [x] **7. Yakuniy tekshiruv**: quyidagi ro'yxat bo'yicha
-- [ ] **8. Joylash**: GitHub Pages'ga chiqarish (faqat men aytganimda)
+- [x] **8. Joylash**: GitHub Pages'ga chiqarish (faqat men aytganimda)
 
 ## Kod qoidalari
 
