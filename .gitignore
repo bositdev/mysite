@@ -1,0 +1,20 @@
+# Maxfiy ma'lumotlar
+.env
+.env.*
+*.pem
+*.key
+
+# Tizim fayllari
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Muharrir va shaxsiy sozlamalar
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Vaqtinchalik fayllar
+node_modules/
+*.log
+*.tmp
